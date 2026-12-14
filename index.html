@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="handbook">
+<title>掌握資訊檢索與數位資源應用技能｜圖書館讀者實作體驗手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Handbook style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+  --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+  --font-label: 'Noto Sans TC', 'Public Sans', sans-serif;
+
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --error-rule: 5px solid var(--error);
+  --positive-rule: 5px solid var(--positive);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+  /* 2. Shared semantic & scale tokens */
+  --positive: #005a30;
+  --positive-container: #d8ece2;
+  --warning: #7a4100;
+  --warning-container: #f9e6cf;
+  --error-container: #fbe4e0;
+  --focus: var(--focus-yellow);
+
+  --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Layout shell */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: var(--display-size); margin-bottom: var(--space-md); }
+h2 { font-size: var(--headline-size); }
+h3 { font-size: var(--subhead-size); font-weight: 700; }
+h4 { font-size: var(--body-size); font-weight: 700; }
+
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+p:last-child { margin-bottom: 0; }
+
+ul, ol {
+  margin: 0 0 var(--space-md) 0;
+  padding-left: var(--space-lg);
+  max-width: 65ch;
+}
+li { margin-bottom: var(--space-xs); }
+
+a {
+  color: var(--tertiary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+a:visited { color: var(--secondary); }
+a:focus-visible {
+  outline: none;
+  background: var(--focus-yellow);
+  color: var(--on-surface);
+  text-decoration: none;
+  box-shadow: var(--focus-underline);
+}
+
+/* Handbook index header & badges */
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0;
+}
+
+.status-tag {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  line-height: 1.3;
+}
+.status-tag--done {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.status-tag--warn {
+  background: var(--warning-container);
+  color: var(--warning);
+}
+
+.step-heading-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--on-surface);
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.lede {
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  max-width: 60ch;
+  line-height: 1.5;
+  margin-bottom: var(--space-lg);
+}
+
+.hint-text {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+/* Inset callout rules */
+.inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.inset--white {
+  background: var(--background);
+}
+.inset--positive {
+  border-left: var(--positive-rule);
+  background: var(--surface-container-low);
+}
+.inset--error {
+  border-left: var(--error-rule);
+  background: var(--background);
+}
+
+/* Overview Key Figures & Jump Navigation */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.stage-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.stage-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.stage-nav-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.stage-nav-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.progress-panel {
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule);
+  padding: var(--space-md) var(--space-lg);
+}
+.progress-value {
+  font-size: var(--headline-size);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: var(--space-xs) 0;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container-high);
+  margin: var(--space-sm) 0;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Grounded Handbook Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.button:hover:not(:disabled) {
+  background: var(--tertiary);
+}
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.button:disabled {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.button--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+  border: 1px solid var(--outline-variant);
+}
+.button--secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+.button--active-chip {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+.button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  margin: var(--space-sm) 0;
+}
+
+/* Forms & Inputs (always-visible labels above inputs) */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.field-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+.field-hint {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+.text-input,
+.select-input,
+.textarea-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.select-input {
+  padding-right: var(--space-xl);
+}
+.textarea-input {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+/* Tables (no vertical borders, grey hairlines) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-md) 0 var(--space-lg) 0;
+  font-size: 0.96875rem;
+}
+.data-table th {
+  text-align: left;
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  border-bottom: 2px solid var(--on-surface);
+  color: var(--on-surface);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section blocks */
+.chapter {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--outline-variant);
+}
+.chapter:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lab-panel {
+  border: 2px solid var(--on-surface);
+  background: var(--background);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+/* Stage 1: Search Sandbox & Bar Chart */
+.serp-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.metric-tile {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+}
+.metric-tile-label {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+}
+.metric-tile-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.chart-box {
+  margin: var(--space-md) 0;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+.bar-row:last-child { margin-bottom: 0; }
+.bar-label {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.bar-track {
+  background: var(--surface-container-low);
+  height: 22px;
+  width: 100%;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--data-context);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.bar-fill--focus {
+  background: var(--data-1);
+}
+.bar-fill--accent {
+  background: var(--data-3);
+}
+.bar-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  min-width: 72px;
+  text-align: right;
+}
+
+.serp-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0 0;
+}
+.serp-item {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.serp-item:last-child { border-bottom: 0; }
+.serp-domain {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+}
+.serp-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--tertiary);
+  margin: var(--space-xs) 0;
+}
+.serp-snippet {
+  font-size: 0.96875rem;
+  color: var(--on-surface);
+  max-width: 65ch;
+}
+
+/* Stage 2: Tools & Visual Reverse Image Cards */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.asset-card {
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-md);
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.asset-card--allowed {
+  border-left: var(--positive-rule);
+}
+.asset-card--restricted {
+  border-left: var(--error-rule);
+}
+
+.svg-exhibit {
+  width: 100%;
+  height: 150px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+}
+.svg-exhibit svg {
+  width: 100%;
+  height: 100%;
+  max-width: 220px;
+}
+
+/* SVG class styles using tokens */
+.svg-sky { fill: var(--primary-container); }
+.svg-ink { stroke: var(--on-surface); fill: none; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+.svg-brick { fill: var(--data-2); stroke: var(--on-surface); stroke-width: 2; }
+.svg-stone { fill: var(--surface-container-high); stroke: var(--on-surface); stroke-width: 2; }
+.svg-teal { fill: var(--data-3); stroke: var(--on-surface); stroke-width: 2; }
+.svg-navy { fill: var(--primary); }
+.svg-white { fill: var(--background); stroke: var(--on-surface); stroke-width: 2; }
+
+/* Stage 3: Classification & KWHL */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.class-btn {
+  text-align: left;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 68px;
+}
+.class-code {
+  font-weight: 800;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.check-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  cursor: pointer;
+}
+.check-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Stage 4: Quiz & Triage */
+.quiz-block {
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.quiz-question {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.quiz-question:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.feedback-line {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  background: var(--background);
+}
+.feedback-line--ok {
+  border-left: var(--positive-rule);
+  color: var(--positive);
+}
+.feedback-line--err {
+  border-left: var(--error-rule);
+  color: var(--error);
+}
+
+.citation-output {
+  background: var(--surface-container-low);
+  border: 2px solid var(--on-surface);
+  padding: var(--space-md);
+  font-weight: 700;
+  margin-top: var(--space-sm);
+}
+
+/* Summary / Footer */
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.summary-key { font-weight: 700; }
+
+.sources-footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 2px solid var(--on-surface);
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .two-col-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .bar-val { text-align: left; }
+  .lab-panel { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- Opening Index Header & Overview -->
+  <header>
+    <div class="index-header">
+      <span>圖書館資訊素養實作指南 · 讀者與一般民眾適用</span>
+      <span class="status-tag" id="header-progress-tag">學習進度：0 / 4 關卡完成</span>
+    </div>
+
+    <h1>掌握資訊檢索與數位資源應用技能</h1>
+    <p class="lede">
+      面對網路龐雜資訊與圖書館多元數位館藏，光靠「輸入一句話」往往找不到準確答案。本實作手冊帶你依序演練精準關鍵字提煉、進階搜尋工具與以圖找圖、圖書館電子資源與 KWHL 自主探究，以及資訊真偽判讀與合法引用。
+    </p>
+
+    <div class="two-col-layout">
+      <div>
+        <h2>四大學習關卡目錄</h2>
+        <ol class="stage-nav-list">
+          <li class="stage-nav-item">
+            <div class="stage-nav-left">
+              <span class="stage-nav-num" aria-hidden="true">1</span>
+              <a href="#stage-1">搜尋引擎與關鍵字精準提煉</a>
+            </div>
+            <span class="status-tag" id="nav-badge-s1">未完成</span>
+          </li>
+          <li class="stage-nav-item">
+            <div class="stage-nav-left">
+              <span class="stage-nav-num" aria-hidden="true">2</span>
+              <a href="#stage-2">進階搜尋工具與圖像檢索實作</a>
+            </div>
+            <span class="status-tag" id="nav-badge-s2">未完成</span>
+          </li>
+          <li class="stage-nav-item">
+            <div class="stage-nav-left">
+              <span class="stage-nav-num" aria-hidden="true">3</span>
+              <a href="#stage-3">圖書館電子資源與 KWHL 自主探究</a>
+            </div>
+            <span class="status-tag" id="nav-badge-s3">未完成</span>
+          </li>
+          <li class="stage-nav-item">
+            <div class="stage-nav-left">
+              <span class="stage-nav-num" aria-hidden="true">4</span>
+              <a href="#stage-4">資訊評估與網路著作權規範</a>
+            </div>
+            <span class="status-tag" id="nav-badge-s4">未完成</span>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="progress-panel" aria-live="polite">
+        <div class="hint-text">實作完成度</div>
+        <div class="progress-value" id="overall-score-num">0 / 4</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+        <p class="hint-text" id="overall-status-desc">
+          依序完成四個關卡的互動練習後，可匯出專屬學習與 KWHL 探究紀錄。
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Stage 1 -->
+  <section class="chapter" id="stage-1" aria-labelledby="stage-1-title">
+    <div class="step-heading-row">
+      <span class="step-badge" aria-hidden="true">1</span>
+      <div>
+        <h2 id="stage-1-title">關鍵字愈精準，雜訊愈少：從長句濃縮到多關鍵字組合</h2>
+        <div class="hint-text">認識搜尋引擎角色、單一與多關鍵字差異、長句縮短及同義詞替換</div>
+      </div>
+    </div>
+
+    <p>
+      搜尋引擎（如 Google 等）就像「網路搜捕手」，能從網路世界為你捕捉網站、圖片、影片、新聞、文章、音樂與地圖。然而搜尋引擎並不會讀心術——<strong>正確的關鍵字，就像一把能開啟正確資訊大門的鑰匙</strong>。
+    </p>
+
+    <div class="inset">
+      <strong>實作核心口訣：空格分隔、去蕪存菁、同義聯想</strong>
+      <p>
+        使用多組關鍵字時，字詞之間必須<strong>空一格</strong>（例如輸入 <code>淡水 古蹟</code>）。若把口語問句整段貼上搜尋欄，反而容易因為冗詞過多而漏掉關鍵網頁；若查無結果，則應換成同義詞或相關專有名詞再試。
+      </p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">檢索策略</th>
+          <th scope="col">輸入範例</th>
+          <th scope="col">搜尋範圍與效果比較</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>單一關鍵字</strong></td>
+          <td><code>淡水</code></td>
+          <td>僅輸入一組詞，結果包含地理位置、交通、美食、天氣與景點，數量極大但雜訊多。</td>
+        </tr>
+        <tr>
+          <td><strong>多個關鍵字</strong></td>
+          <td><code>淡水 古蹟</code></td>
+          <td>以空格分隔兩組以上詞彙，結果聚焦於紅毛城、小白宮、滬尾礮臺等歷史建築，精準度大幅提升。</td>
+        </tr>
+        <tr>
+          <td><strong>長句濃縮為短語</strong></td>
+          <td><code>流浪貓 受傷 動物協會</code></td>
+          <td>將「在路上看到流浪貓受傷想幫忙該如何處理」濃縮成主體與需求名詞，直達救援單位資訊。</td>
+        </tr>
+        <tr>
+          <td><strong>同義詞擴大聯想</strong></td>
+          <td><code>慢跑鞋</code> / <code>趣味故事</code></td>
+          <td>當輸入 <code>鞋子</code> 太廣或找不到內容時，改用更精確或常見的替換詞（如 <code>故事</code> 換為 <code>趣味故事</code> 或 <code>笑話</code>）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Interactive Lab A: Keyword Sandbox -->
+    <div class="lab-panel" id="lab-keyword">
+      <div class="lab-header">
+        <h3>互動實驗室 1A：搜尋引擎關鍵字沙盒</h3>
+        <span class="status-tag">即時結果模擬</span>
+      </div>
+
+      <p class="hint-text">選擇下方生活情境，或自行在搜尋欄輸入關鍵字，觀察結果筆數與精準度的變化。</p>
+
+      <div class="btn-row" role="group" aria-label="預設搜尋情境範例">
+        <button type="button" class="button button--secondary" onclick="loadKeywordPreset('tamsui_single')">情境：單字「淡水」</button>
+        <button type="button" class="button button--secondary" onclick="loadKeywordPreset('tamsui_multi')">情境：多字「淡水 古蹟」</button>
+        <button type="button" class="button button--secondary" onclick="loadKeywordPreset('cat_long')">情境：長句找流浪貓救援</button>
+        <button type="button" class="button button--secondary" onclick="loadKeywordPreset('cat_clean')">情境：濃縮「流浪貓 動物協會」</button>
+        <button type="button" class="button button--secondary" onclick="loadKeywordPreset('gongguan')">情境：「捷運公館」防走錯</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="sandbox-query">輸入測試關鍵字（多詞請用空白隔開）</label>
+          <input type="text" id="sandbox-query" class="text-input" value="淡水 古蹟" oninput="runKeywordAnalysis()">
+        </div>
+        <button type="button" class="button" onclick="runKeywordAnalysis()">執行檢索分析</button>
+      </div>
+
+      <div class="serp-metrics">
+        <div class="metric-tile">
+          <div class="metric-tile-label">關鍵字結構診斷</div>
+          <div class="metric-tile-val" id="kw-diagnosis">雙詞精準組合</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-tile-label">預估相關結果數量</div>
+          <div class="metric-tile-val" id="kw-count">約 420,000 筆</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-tile-label">目標資訊命中率</div>
+          <div class="metric-tile-val" id="kw-precision">91%</div>
+        </div>
+      </div>
+
+      <div class="chart-box" aria-label="單一關鍵字與多關鍵字結果聚焦比較">
+        <div class="bar-row">
+          <span class="bar-label">搜尋結果雜訊比</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-noise" style="width: 18%;"></div></div>
+          <span class="bar-val" id="bar-noise-val">18%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">目標主題聚焦度</span>
+          <div class="bar-track"><div class="bar-fill bar-fill--focus" id="bar-focus" style="width: 91%;"></div></div>
+          <span class="bar-val" id="bar-focus-val">91%</span>
+        </div>
+      </div>
+
+      <div id="kw-advice-box" class="inset inset--positive">
+        <strong>檢索分析建議：</strong>你使用了「空白分隔」的兩個核心詞彙，搜尋引擎會同時要求網頁包含「淡水」與「古蹟」，大幅濾除美食與交通雜訊。
+      </div>
+
+      <div id="kw-synonym-row" class="btn-row">
+        <span class="field-label">同義詞替換測試：</span>
+        <button type="button" class="button button--secondary" onclick="applySynonym('淡水 歷史建築')">換成「淡水 歷史建築」</button>
+        <button type="button" class="button button--secondary" onclick="applySynonym('紅毛城 導覽')">換成「紅毛城 導覽」</button>
+        <button type="button" class="button button--secondary" onclick="applySynonym('慢跑鞋 推薦')">換成「慢跑鞋 推薦」</button>
+        <button type="button" class="button button--secondary" onclick="applySynonym('趣味故事 分享')">換成「趣味故事 分享」</button>
+      </div>
+
+      <ul class="serp-list" id="sandbox-serp-list" aria-live="polite"></ul>
+    </div>
+
+    <!-- Stage 1 Checkpoint Quiz -->
+    <div class="quiz-block">
+      <h3>關卡 01 實作驗收</h3>
+      <div class="quiz-question">
+        <p><strong>題目一：</strong>你想搭台北捷運到公館站附近參加展覽，但台灣許多縣市都有「公館」這個地名。下列哪一組關鍵字最能避免跑錯地方？</p>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="s1q1-a" onclick="answerS1(1, 'a')">A. 公館</button>
+          <button type="button" class="button button--secondary" id="s1q1-b" onclick="answerS1(1, 'b')">B. 捷運 公館 台北</button>
+          <button type="button" class="button button--secondary" id="s1q1-c" onclick="answerS1(1, 'c')">C. 請問我要怎麼搭車去公館比較不會迷路</button>
+        </div>
+        <div id="s1q1-feedback"></div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>題目二：</strong>當你輸入「跑步穿的鞋子」卻發現資料不夠精確、混雜了許多一般皮鞋廣告，應該怎麼調整關鍵字？</p>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="s1q2-a" onclick="answerS1(2, 'a')">A. 濃縮並換成更精確的同義詞「慢跑鞋」</button>
+          <button type="button" class="button button--secondary" id="s1q2-b" onclick="answerS1(2, 'b')">B. 改成更長的句子「我想買一雙適合跑步的鞋子」</button>
+          <button type="button" class="button button--secondary" id="s1q2-c" onclick="answerS1(2, 'c')">C. 只留下單一字詞「鞋」</button>
+        </div>
+        <div id="s1q2-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="chapter" id="stage-2" aria-labelledby="stage-2-title">
+    <div class="step-heading-row">
+      <span class="step-badge" aria-hidden="true">2</span>
+      <div>
+        <h2 id="stage-2-title">善用「工具」篩選與以圖找圖：鎖定最新與合法可用的素材</h2>
+        <div class="hint-text">掌握搜尋介面功能、時間／地區／語言／授權篩選，以及反向圖像搜尋</div>
+      </div>
+    </div>
+
+    <p>
+      在搜尋引擎輸入關鍵字後，若看到數十萬筆過時或帶有版權限制的結果，不必逐頁翻找。你可以直接點選搜尋列下方的<strong>「工具」</strong>選項，設定位置（台灣）、語言（繁體中文）與網頁發佈時間（如過去 1 週），快速鎖定最新活動訊息。
+    </p>
+    <p>
+      製作報告或海報需要配圖時，網路圖片多數受著作權保護。透過圖片搜尋的「工具 → 使用權限」篩選<strong>「允許再利用（創用 CC 授權）」</strong>，就能找到標示為可合法利用的照片，只需依規定標註來源即可安心使用。此外，遇到叫不出名字的古蹟建築或動植物照片，也能利用<strong>「用圖找圖（以圖搜尋）」</strong>反查真實名稱與背景資訊。
+    </p>
+
+    <!-- Interactive Lab B: Google Search Tools Filter Simulator -->
+    <div class="lab-panel" id="lab-tools">
+      <div class="lab-header">
+        <h3>互動實驗室 2A：進階搜尋「工具」篩選模擬器</h3>
+        <span class="status-tag" id="tools-match-count">顯示 6 筆未篩選結果</span>
+      </div>
+
+      <p class="hint-text">任務示範：請嘗試篩選出「台灣地區、繁體中文、過去 1 週內的最新淡水古蹟活動」，或篩選出「允許再利用」的古蹟報告圖片。</p>
+
+      <div class="filter-grid">
+        <div class="field-group">
+          <label class="field-label" for="filter-region">地區篩選</label>
+          <select id="filter-region" class="select-input" onchange="applySearchTools()">
+            <option value="all">所有地區</option>
+            <option value="tw">台灣</option>
+            <option value="global">國外／其他地區</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-lang">語言篩選</label>
+          <select id="filter-lang" class="select-input" onchange="applySearchTools()">
+            <option value="all">所有語言</option>
+            <option value="zh">繁體中文</option>
+            <option value="other">外語（日／英）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-time">發佈時間</label>
+          <select id="filter-time" class="select-input" onchange="applySearchTools()">
+            <option value="all">不限時間</option>
+            <option value="week">過去 1 週</option>
+            <option value="year">1 年以前舊聞</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-license">使用權限（圖片／資料）</label>
+          <select id="filter-license" class="select-input" onchange="applySearchTools()">
+            <option value="all">不依授權篩選</option>
+            <option value="reuse">標示為允許再利用（可標註來源後使用）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="button" onclick="applyToolsPreset('latest_event')">套用示範：查「過去1週台灣中文最新活動」</button>
+        <button type="button" class="button button--secondary" onclick="applyToolsPreset('reuse_img')">套用示範：篩選「報告可用無侵權風險圖片」</button>
+        <button type="button" class="button button--secondary" onclick="applyToolsPreset('reset')">重設全部篩選</button>
+      </div>
+
+      <div class="card-grid" id="tools-results-grid" aria-live="polite"></div>
+    </div>
+
+    <!-- Interactive Lab C: Reverse Image Search -->
+    <div class="lab-panel" id="lab-reverse-img">
+      <div class="lab-header">
+        <h3>互動實驗室 2B：「用圖找圖」圖像辨識實作</h3>
+        <span class="status-tag" id="reverse-img-status">已辨識 0 / 3 張影像</span>
+      </div>
+
+      <p>
+        當你拍下一棟歷史建築或看見一隻不認識的鳥類，卻不知該輸入什麼文字時，可點擊搜尋列右側的「以圖搜尋」功能。請點擊下方任一張圖卡上的按鈕，體驗圖像比對反查效果。
+      </p>
+
+      <div class="card-grid">
+        <!-- Card 1: Tamsui Fort San Domingo -->
+        <div class="asset-card">
+          <div class="svg-exhibit">
+            <svg viewBox="0 0 240 150" aria-hidden="true">
+              <rect x="0" y="0" width="240" height="115" class="svg-sky" />
+              <rect x="0" y="115" width="240" height="35" class="svg-stone" />
+              <rect x="55" y="45" width="130" height="70" class="svg-brick" />
+              <rect x="48" y="38" width="144" height="10" class="svg-stone" />
+              <path d="M 72 115 L 72 78 Q 84 65 96 78 L 96 115 Z" class="svg-white" />
+              <path d="M 108 115 L 108 78 Q 120 65 132 78 L 132 115 Z" class="svg-white" />
+              <path d="M 144 115 L 144 78 Q 156 65 168 78 L 168 115 Z" class="svg-white" />
+              <line x1="120" y1="38" x2="120" y2="14" class="svg-ink" />
+              <rect x="120" y="14" width="24" height="14" class="svg-navy" />
+            </svg>
+          </div>
+          <h4>未知影像 01：紅磚方樓與拱廊建築</h4>
+          <p class="hint-text">線索：淡水河口高地上常見的二層紅磚方形古蹟。</p>
+          <button type="button" class="button button--secondary" onclick="runReverseImage(0)">啟動以圖搜尋</button>
+          <div id="rev-result-0"></div>
+        </div>
+
+        <!-- Card 2: Light-vented Bulbul -->
+        <div class="asset-card">
+          <div class="svg-exhibit">
+            <svg viewBox="0 0 240 150" aria-hidden="true">
+              <rect x="0" y="0" width="240" height="150" class="svg-sky" />
+              <line x1="20" y1="115" x2="215" y2="95" class="svg-ink" />
+              <ellipse cx="122" cy="82" rx="34" ry="20" class="svg-teal" />
+              <circle cx="152" cy="64" r="14" class="svg-navy" />
+              <path d="M 140 58 Q 152 48 164 60 L 146 68 Z" class="svg-white" />
+              <polygon points="165,63 177,67 164,70" class="svg-stone" />
+              <polygon points="90,86 58,100 64,108 96,90" class="svg-navy" />
+              <line x1="118" y1="101" x2="115" y2="108" class="svg-ink" />
+              <line x1="128" y1="100" x2="128" y2="107" class="svg-ink" />
+            </svg>
+          </div>
+          <h4>未知影像 02：校園常見鳴禽</h4>
+          <p class="hint-text">線索：黑色頭頂、後腦有明顯白色斑塊、橄欖綠色羽背。</p>
+          <button type="button" class="button button--secondary" onclick="runReverseImage(1)">啟動以圖搜尋</button>
+          <div id="rev-result-1"></div>
+        </div>
+
+        <!-- Card 3: Swallowtail Roof -->
+        <div class="asset-card">
+          <div class="svg-exhibit">
+            <svg viewBox="0 0 240 150" aria-hidden="true">
+              <rect x="0" y="0" width="240" height="150" class="svg-sky" />
+              <path d="M 30 68 Q 75 88 120 78 Q 165 88 210 68 L 195 98 L 45 98 Z" class="svg-brick" />
+              <path d="M 24 62 Q 40 78 120 76 Q 200 78 216 62" class="svg-ink" />
+              <rect x="55" y="98" width="130" height="40" class="svg-stone" />
+              <rect x="105" y="108" width="30" height="30" class="svg-navy" />
+            </svg>
+          </div>
+          <h4>未知影像 03：傳統建築屋頂構造</h4>
+          <p class="hint-text">線索：屋脊兩端向上雙向翹起如燕尾的傳統建築樣式。</p>
+          <button type="button" class="button button--secondary" onclick="runReverseImage(2)">啟動以圖搜尋</button>
+          <div id="rev-result-2"></div>
+        </div>
+      </div>
+
+      <div id="stage2-complete-banner"></div>
+    </div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="chapter" id="stage-3" aria-labelledby="stage-3-title">
+    <div class="step-heading-row">
+      <span class="step-badge" aria-hidden="true">3</span>
+      <div>
+        <h2 id="stage-3-title">圖書館不只紙本書：電子資源、分類檢索與 KWHL 自主探究</h2>
+        <div class="hint-text">認識多元館藏資源、中圖法分類系統，並運用 KWHL 架構規劃自主學習</div>
+      </div>
+    </div>
+
+    <p>
+      許多民眾以為圖書館只有一排排紙本圖書，其實現代圖書館是整合實體與數位的學習基地：除了<strong>閱讀區、討論室、數位閱讀區</strong>（提供電腦與平板載具）與期刊報紙外，還提供<strong>電子書、電子報紙、電子資料庫</strong>（需透過電腦或網路連線登入查詢），以及結合實體書籍的 <strong>AR / VR 擴增實境讀物</strong>、平面與立體地圖、地球儀、桌遊玩具和海報掛圖。
+    </p>
+
+    <div class="inset">
+      <strong>如何在館藏系統與資料庫快速找書？認識《中文圖書分類法》與主題分析</strong>
+      <p>
+        圖書館依「知識內容的主題」將資料分為十大類（<code>000</code> 至 <code>900</code>），並搭配電子資源複分代碼與作者號組成「索書號」。查詢資料庫時，除了輸入書名，也可搭配<strong>分類號</strong>或標準化的<strong>中文主題詞表（CST）標題</strong>，把同一主題的紙本書與電子資源一次找齊。
+      </p>
+    </div>
+
+    <!-- Interactive Lab D: Library Classification & Media Explorer -->
+    <div class="lab-panel" id="lab-classification">
+      <div class="lab-header">
+        <h3>互動實驗室 3A：《中文圖書分類法》十大類與館藏媒體導覽</h3>
+        <span class="status-tag" id="selected-class-tag">目前檢視：000 總類</span>
+      </div>
+
+      <p class="hint-text">點選任一分類大綱，查看記憶口訣、代表性主題、適用館藏媒體與資料庫檢索建議。</p>
+
+      <div class="class-grid" role="group" aria-label="中文圖書分類法十大類按鈕">
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('000')"><span class="class-code">000 總類</span><span>百科・圖資・目錄</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('100')"><span class="class-code">100 哲學類</span><span>思想・心理・倫理</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('200')"><span class="class-code">200 宗教類</span><span>神話・各教經典</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('300')"><span class="class-code">300 科學類</span><span>數學・天文・生物</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('400')"><span class="class-code">400 應用科學</span><span>醫學・工程・農林</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('500')"><span class="class-code">500 社會科學</span><span>教育・經濟・法律</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('600')"><span class="class-code">600 中國史地</span><span>中國歷史與地理</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('700')"><span class="class-code">700 世界史地</span><span>台灣與各國史地</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('800')"><span class="class-code">800 語言文學</span><span>故事・小說・語文</span></button>
+        <button type="button" class="button button--secondary class-btn" onclick="selectClass('900')"><span class="class-code">900 藝術類</span><span>音樂・建築・攝影</span></button>
+      </div>
+
+      <div class="inset inset--white" id="class-detail-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Interactive Lab E: KWHL Inquiry Builder -->
+    <div class="lab-panel" id="lab-kwhl">
+      <div class="lab-header">
+        <h3>互動實驗室 3B：KWHL 自主探究學習單（自動儲存）</h3>
+        <span class="status-tag" id="kwhl-save-tag">待填寫</span>
+      </div>
+
+      <p>
+        結合圖書館資源與搜尋技巧，使用 <strong>KWHL 四步驟自主探究架構</strong>規劃你的學習任務。系統會自動保留你的紀錄，並即時生成「檢索行動指引」。
+      </p>
+
+      <div class="btn-row">
+        <span class="field-label">快速帶入探究範例：</span>
+        <button type="button" class="button button--secondary" onclick="loadKwhlPreset('tamsui')">淡水紅毛城歷史變遷</button>
+        <button type="button" class="button button--secondary" onclick="loadKwhlPreset('constellation')">四季星座故事與觀測</button>
+        <button type="button" class="button button--secondary" onclick="loadKwhlPreset('stray')">台灣流浪動物保護作法</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="kwhl-topic">探究主題名稱</label>
+        <input type="text" id="kwhl-topic" class="text-input" placeholder="例如：家鄉古蹟淡水紅毛城的前世今生" oninput="updateKwhl()">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="kwhl-k">K（Know）— 我目前已經知道什麼？</label>
+        <span class="field-hint">寫下自己原本的先備知識或生活經驗，釐清出發點。</span>
+        <textarea id="kwhl-k" class="textarea-input" oninput="updateKwhl()"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="kwhl-w">W（Want）— 我還想知道什麼具體問題？</label>
+        <span class="field-hint">列出 1 到 3 個想透過查資料解答的核心問題。</span>
+        <textarea id="kwhl-w" class="textarea-input" oninput="updateKwhl()"></textarea>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">H（How）— 我計畫如何找資料？（可複選工具與館藏資源）</span>
+        <div class="checkbox-grid">
+          <label class="check-option"><input type="checkbox" id="h-tool-multi" value="Google 多關鍵字搜尋" onchange="updateKwhl()"><span>Google 多關鍵字（空格分隔）</span></label>
+          <label class="check-option"><input type="checkbox" id="h-tool-filter" value="搜尋工具篩選時間與授權" onchange="updateKwhl()"><span>Google 工具篩選時間／授權</span></label>
+          <label class="check-option"><input type="checkbox" id="h-tool-img" value="以圖搜尋辨識影像" onchange="updateKwhl()"><span>用圖找圖（以圖搜尋）</span></label>
+          <label class="check-option"><input type="checkbox" id="h-tool-ebook" value="圖書館電子書與數位資料庫" onchange="updateKwhl()"><span>圖書館電子書／期刊資料庫</span></label>
+          <label class="check-option"><input type="checkbox" id="h-tool-media" value="館內地圖、地球儀或AR/VR" onchange="updateKwhl()"><span>圖書館地圖／地球儀／AR 書籍</span></label>
+          <label class="check-option"><input type="checkbox" id="h-tool-class" value="依中圖法分類號瀏覽書架與書目" onchange="updateKwhl()"><span>依中圖法分類號瀏覽同類書</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="kwhl-h-note">H（How）具體檢索關鍵字與行動計畫</label>
+        <input type="text" id="kwhl-h-note" class="text-input" oninput="updateKwhl()">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="kwhl-l">L（Learned）— 查證後我學到了什麼？</label>
+        <span class="field-hint">整理查到的答案、寫下心得，並確認是否已有可信資料來源佐證。</span>
+        <textarea id="kwhl-l" class="textarea-input" oninput="updateKwhl()"></textarea>
+      </div>
+
+      <div class="inset inset--positive" id="kwhl-coach-output" aria-live="polite">
+        <strong>系統檢索指引：</strong>請輸入探究主題並勾選 H（How）工具，系統將建議最適合的圖書館資源與關鍵字組合方向。
+      </div>
+    </div>
+
+    <!-- Stage 3 Checkpoint Quiz -->
+    <div class="quiz-block">
+      <h3>關卡 03 實作驗收</h3>
+      <div class="quiz-question">
+        <p><strong>情境配對：</strong>請為下列讀者需求選擇最合適的圖書館分類或數位資源，全部答對並填寫上方 KWHL 主題即可完成本關卡。</p>
+
+        <div class="field-group">
+          <label class="field-label" for="s3q-1">1. 想利用手機或館內電腦連線閱讀最新台灣史地電子期刊，應該使用哪項資源？</label>
+          <select id="s3q-1" class="select-input" onchange="answerS3()">
+            <option value="">請選擇答案</option>
+            <option value="a">只需要拿平面掛圖與閃示卡即可</option>
+            <option value="b">登入圖書館電子資源（電子資料庫／電子期刊），並查找 700 類（台灣史地）或期刊區</option>
+            <option value="c">只借桌遊回家遊玩</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s3q-2">2. 自然課想找「星座故事」與「天文知識」書籍，除了書名關鍵字外，應該到中圖法哪個分類區查找？</label>
+          <select id="s3q-2" class="select-input" onchange="answerS3()">
+            <option value="">請選擇答案</option>
+            <option value="a">300 科學類（自然與天文學）與 800 語言文學類（神話民間故事）</option>
+            <option value="b">500 社會科學類</option>
+            <option value="c">600 中國史地類</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s3q-3">3. 想讓孩子透過立體操作與視覺互動認識地球結構，圖書館有哪些非紙本書的多媒體選擇？</label>
+          <select id="s3q-3" class="select-input" onchange="answerS3()">
+            <option value="">請選擇答案</option>
+            <option value="a">圖書館除了紙本書外沒有其他資源</option>
+            <option value="b">只能查閱報紙</option>
+            <option value="c">立體地球儀、地圖集、模型，以及結合 AR / VR 擴增實境技術的互動讀物</option>
+          </select>
+        </div>
+
+        <div id="s3-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="chapter" id="stage-4" aria-labelledby="stage-4-title">
+    <div class="step-heading-row">
+      <span class="step-badge" aria-hidden="true">4</span>
+      <div>
+        <h2 id="stage-4-title">查到資料還沒結束：真實性判斷與網路著作權規範</h2>
+        <div class="hint-text">交叉驗證資料真偽、避開侵權風險，並學會正確標註資料來源</div>
+      </div>
+    </div>
+
+    <p>
+      在網路搜尋引擎找到的資料，<strong>只能當作初步參考</strong>。完成檢索後，還必須經過兩道把關：第一是<strong>判斷資料是否正確</strong>（查核作者或發布單位公信力、發佈年份與事實佐證）；第二是<strong>遵守著作權規範</strong>，絕對不可未經授權散布、複製、改作或販賣他人作品。若要引用他人資料，必須確認授權範圍並確實標註來源。
+    </p>
+
+    <!-- Interactive Lab F: Credibility & Copyright Triage -->
+    <div class="lab-panel" id="lab-triage">
+      <div class="lab-header">
+        <h3>互動實驗室 4A：資訊真偽與著作權「健檢」實作</h3>
+        <span class="status-tag" id="triage-score-tag">已完成判讀 0 / 3 筆</span>
+      </div>
+
+      <p class="hint-text">請檢視以下三筆網路查得的資料特徵，判斷最合適的處置方式。</p>
+
+      <div class="card-grid">
+        <!-- Triage Card 1 -->
+        <div class="asset-card">
+          <div>
+            <span class="status-tag status-tag--warn">網路訊息 A</span>
+            <h4 style="margin-top:var(--space-sm);">內容農場貼文：「震驚！淡水紅毛城下週即將永久拆除改建商場！」</h4>
+            <p class="hint-text">特徵：無署名作者、無發布日期、未附任何官方公文或連結，整頁充滿誇張標題。</p>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="triage-sel-0">你的判斷</label>
+            <select id="triage-sel-0" class="select-input" onchange="answerTriage(0, this.value)">
+              <option value="">請選擇處置方式</option>
+              <option value="trusted">可信度高，直接引用寫入報告</option>
+              <option value="verify">可疑訊息，不可輕信或轉傳，須至文化部或官方網站查證</option>
+              <option value="copyright">雖正確但必須付費購買版權</option>
+            </select>
+          </div>
+          <div id="triage-fb-0"></div>
+        </div>
+
+        <!-- Triage Card 2 -->
+        <div class="asset-card">
+          <div>
+            <span class="status-tag status-tag--warn">網路圖片 B</span>
+            <h4 style="margin-top:var(--space-sm);">個人攝影部落格的高解析度白頭翁照片</h4>
+            <p class="hint-text">特徵：照片下方明確註明「版權所有 © 個人作品，未經書面同意禁止轉載、改作或商用」。</p>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="triage-sel-1">你的判斷</label>
+            <select id="triage-sel-1" class="select-input" onchange="answerTriage(1, this.value)">
+              <option value="">請選擇處置方式</option>
+              <option value="free">網路上找得到的圖片都可以免費下載印製販售</option>
+              <option value="restricted">受著作權保護且未授權再利用，不可擅自複製改作；應改用「允許再利用」篩選圖片</option>
+              <option value="fake">圖片一定是合成假圖</option>
+            </select>
+          </div>
+          <div id="triage-fb-1"></div>
+        </div>
+
+        <!-- Triage Card 3 -->
+        <div class="asset-card">
+          <div>
+            <span class="status-tag">館藏與官方資料 C</span>
+            <h4 style="margin-top:var(--space-sm);">國家圖書館新書書目與官方古蹟數位典藏說明</h4>
+            <p class="hint-text">特徵：具明確編印機構、出版年月、CIP 編目分類號與授權再利用標示。</p>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="triage-sel-2">你的判斷</label>
+            <select id="triage-sel-2" class="select-input" onchange="answerTriage(2, this.value)">
+              <option value="">請選擇處置方式</option>
+              <option value="cite">具高度可信度；引用或擷取重點時須依授權標註作者、篇名／書名與來源機構</option>
+              <option value="ignore">官方資料太過冗長不予採信</option>
+              <option value="plagiarize">可直接整段複製並當成自己的原創作品發表</option>
+            </select>
+          </div>
+          <div id="triage-fb-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Lab G: Citation Builder -->
+    <div class="lab-panel" id="lab-citation">
+      <div class="lab-header">
+        <h3>互動實驗室 4B：資料來源標註產生器</h3>
+        <span class="status-tag">合規引用練習</span>
+      </div>
+
+      <p>找到正確且可利用的資料後，養成隨手標註來源的習慣，就能避免侵權並讓報告更具說服力。</p>
+
+      <div class="btn-row">
+        <button type="button" class="button button--secondary" onclick="loadCitationPreset('book')">帶入範例：圖書資源</button>
+        <button type="button" class="button button--secondary" onclick="loadCitationPreset('web')">帶入範例：政府或圖書館網頁</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field-group">
+          <label class="field-label" for="cit-author">作者或發布機構</label>
+          <input type="text" id="cit-author" class="text-input" value="國家圖書館" oninput="buildCitation()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cit-year">出版或發布年份</label>
+          <input type="text" id="cit-year" class="text-input" value="2025" oninput="buildCitation()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cit-title">書名、篇名或圖片名稱</label>
+          <input type="text" id="cit-title" class="text-input" value="中文圖書分類法（2007年版）" oninput="buildCitation()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cit-site">出版單位或網站平台名稱</label>
+          <input type="text" id="cit-site" class="text-input" value="國家圖書館編目園地" oninput="buildCitation()">
+        </div>
+      </div>
+
+      <div class="citation-output" id="citation-preview" aria-live="polite">
+        參考來源格式：國家圖書館（2025）。《中文圖書分類法（2007年版）》。檢自：國家圖書館編目園地。
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary & Export -->
+  <section class="chapter" id="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">學習成果總覽與行動檢核</h2>
+    <p>
+      掌握檢索工具與數位素養並非一次性的考試，而是日常生活中解決問題的習慣。確認下方四個關卡皆已過關後，可將你的 KWHL 探究筆記與來源引用紀錄匯出保存。
+    </p>
+
+    <ul class="summary-list">
+      <li class="summary-row">
+        <span class="summary-key">關卡 01｜搜尋引擎與關鍵字精準提煉</span>
+        <span class="status-tag" id="sum-s1">尚未完成</span>
+      </li>
+      <li class="summary-row">
+        <span class="summary-key">關卡 02｜進階工具篩選與以圖找圖實作</span>
+        <span class="status-tag" id="sum-s2">尚未完成</span>
+      </li>
+      <li class="summary-row">
+        <span class="summary-key">關卡 03｜圖書館電子資源與 KWHL 自主探究</span>
+        <span class="status-tag" id="sum-s3">尚未完成</span>
+      </li>
+      <li class="summary-row">
+        <span class="summary-key">關卡 04｜資訊真偽判讀與著作權標註來源</span>
+        <span class="status-tag" id="sum-s4">尚未完成</span>
+      </li>
+    </ul>
+
+    <div class="btn-row">
+      <button type="button" class="button" onclick="exportLearningRecord()">匯出學習與 KWHL 探究紀錄（.txt）</button>
+      <button type="button" class="button button--secondary" id="reset-all-btn" onclick="handleResetAll(this)">重設所有練習紀錄</button>
+    </div>
+    <p class="hint-text" id="export-status-msg" aria-live="polite"></p>
+
+    <footer class="sources-footer">
+      <strong>內容與設計參考來源：</strong>
+      本互動學習手冊彙整改寫自國小圖書資訊利用教育《圖2-2-1 認識圖書館提供的媒體資源與服務》、《圖2-2-2 善用基本的資訊檢索技能》、國家圖書館《中文圖書分類法（2007年版）類表編》與圖書資訊學《主題分析、作者號與索書號取號原則》教材要義，並結合 KWHL 探究學習架構重新設計為適用一般讀者之實作體驗。
+    </footer>
+  </section>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const DEFAULT_STATE = {
+  completedStages: { s1: false, s2: false, s3: false, s4: false },
+  s1Quiz: { q1: null, q2: null },
+  s2Task: { region: `all`, lang: `all`, time: `all`, license: `all`, checkedImages: [] },
+  s3Task: { quizAnswers: [``, ``, ``], selectedClass: `000` },
+  kwhl: {
+    topic: ``,
+    k: ``,
+    w: ``,
+    hTools: [],
+    hNote: ``,
+    l: ``
+  },
+  s4Task: {
+    triage: [``, ``, ``],
+    citationAuthor: `國家圖書館`,
+    citationYear: `2025`,
+    citationTitle: `中文圖書分類法（2007年版）`,
+    citationSite: `國家圖書館編目園地`
+  }
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let saveTimer = null;
+
+const KEYWORD_SCENARIOS = {
+  tamsui_single: {
+    query: `淡水`,
+    diagnosis: `單一關鍵字（過於寬泛）`,
+    count: `約 18,500,000 筆`,
+    precision: 24,
+    noise: 76,
+    advice: `僅輸入「淡水」一個詞，雖然能找到淡水相關資訊，但會混雜捷運票價、阿給美食、氣象預報與房地產廣告，不容易直接看到古蹟導覽。`,
+    adviceOk: false,
+    results: [
+      { domain: `交通旅遊網`, title: `淡水老街必吃十大美食與捷運交通懶人包`, snippet: `搭捷運淡水信義線直達終點站，品嚐阿給、魚丸湯與鐵蛋……` },
+      { domain: `中央氣象觀測`, title: `新北市淡水區今日天氣預報與潮汐資訊`, snippet: `今日淡水多雲時晴，氣溫攝氏 20 至 25 度，降雨機率 10%……` },
+      { domain: `新北文化觀光`, title: `淡水古蹟園區介紹（混合多項觀光廣告）`, snippet: `淡水擁有豐富的河港歷史與老街商圈，適合假日全家出遊……` }
+    ]
+  },
+  tamsui_multi: {
+    query: `淡水 古蹟`,
+    diagnosis: `多關鍵字組合（高精準度）`,
+    count: `約 420,000 筆`,
+    precision: 91,
+    noise: 18,
+    advice: `在「淡水」與「古蹟」之間空一格，搜尋引擎會同時篩選包含這兩個詞的頁面，直接聚焦於紅毛城、小白宮與滬尾礮臺等歷史場域。`,
+    adviceOk: true,
+    results: [
+      { domain: `淡水古蹟博物館官方資料`, title: `國定古蹟淡水紅毛城與前清英國領事官邸建築導覽`, snippet: `紅毛城見證台灣三百餘年歷史，包含荷蘭時期安東尼堡與英國紅磚拱廊建築……` },
+      { domain: `文化部文化資產資訊`, title: `淡水區古蹟群清單：滬尾礮臺、小白宮、得忌利士洋行`, snippet: `提供淡水地區各級古蹟開放時間、歷史沿革與交通路線圖……` },
+      { domain: `校外教學走讀專區`, title: `認識家鄉文化資產：淡水古蹟半日走讀學習單`, snippet: `整理淡水古蹟建築特色與歷史年代對照表，適合親子與學習者實地探訪……` }
+    ]
+  },
+  cat_long: {
+    query: `在路上看到了流浪貓受傷我想要幫助無助的流浪貓該如何處理`,
+    diagnosis: `過長問句（冗詞過多）`,
+    count: `約 1,200 筆（易遺漏正規單位）`,
+    precision: 35,
+    noise: 65,
+    advice: `把口語完整長句直接貼進搜尋欄，會強迫系統比對「無助」、「我想要」等情緒或助詞，反而錯失專業動物保護協會的正式指引！建議濃縮為「流浪貓 受傷 動物協會」。`,
+    adviceOk: false,
+    results: [
+      { domain: `個人心情討論板`, title: `昨天在路上看到小貓受傷好難過該怎麼辦？`, snippet: `網友留言討論個人經驗，但未提供標準急救步驟或動物保護機關聯絡電話……` },
+      { domain: `生活雜記部落格`, title: `如何幫助無助的小動物心得分享`, snippet: `分享個人餵養經驗，缺乏受傷貓隻就醫與通報流程……` }
+    ]
+  },
+  cat_clean: {
+    query: `流浪貓 受傷 動物協會`,
+    diagnosis: `長句濃縮短語（精準直達）`,
+    count: `約 95,000 筆`,
+    precision: 94,
+    noise: 12,
+    advice: `成功把長句濃縮為三個核心名詞與狀況詞「流浪貓 受傷 動物協會」，立刻能找到動物救援專線、急難送醫與各縣市動保處指引。`,
+    adviceOk: true,
+    results: [
+      { domain: `各縣市動物保護防疫處`, title: `路遇受傷犬貓緊急救援與 1959 動保專線通報流程`, snippet: `發現受傷流浪貓時，請先確保自身安全、保持距離觀察傷勢，並撥打動保專線或聯繫合作動物醫院……` },
+      { domain: `台灣動物保護協會`, title: `受傷流浪貓急難救助指南與鄰近配合獸醫院名錄`, snippet: `詳細說明臨時紙箱安置注意事項及協會協助申請規範……` }
+    ]
+  },
+  gongguan: {
+    query: `捷運公館`,
+    diagnosis: `加入限定詞（消除地名重複）`,
+    count: `約 310,000 筆`,
+    precision: 93,
+    noise: 14,
+    advice: `台灣多個縣市都有「公館」（如苗栗公館、台北公館），加上「捷運」或「台北」限定詞後，即可精準鎖定台北捷運松山新店線的公館站。`,
+    adviceOk: true,
+    results: [
+      { domain: `台北大眾捷運`, title: `公館站車站資訊、出口位置與轉乘指南`, snippet: `位於台北市中正區與大安區交界，鄰近台灣大學、水源市場與自來水博物館……` },
+      { domain: `台北市文化散步地圖`, title: `捷運公館站周邊展演空間與藝文場館導覽`, snippet: `從公館站 1 號與 4 號出口步行即可抵達周邊書店與展覽場域……` }
+    ]
+  }
+};
+
+const TOOLS_DATASET = [
+  {
+    id: `t1`,
+    title: `【最新活動】本週末淡水古蹟夜間光雕展演與導覽報名`,
+    source: `新北市文化觀光局`,
+    region: `tw`,
+    lang: `zh`,
+    time: `week`,
+    license: `reuse`,
+    type: `活動網頁`,
+    note: `台灣地區 · 繁體中文 · 過去 1 週發佈 · 標示可標註來源引用`
+  },
+  {
+    id: `t2`,
+    title: `淡水紅毛城紅磚拱廊攝影圖庫（CC BY 創用授權）`,
+    source: `國家文化記憶庫數位平台`,
+    region: `tw`,
+    lang: `zh`,
+    time: `year`,
+    license: `reuse`,
+    type: `圖片素材`,
+    note: `台灣地區 · 繁體中文 · 允許再利用（報告需標註出處）`
+  },
+  {
+    id: `t3`,
+    title: `2021 年淡水古蹟園區整修公告（已過期舊資訊）`,
+    source: `地方活動舊存檔`,
+    region: `tw`,
+    lang: `zh`,
+    time: `year`,
+    license: `restricted`,
+    type: `舊聞網頁`,
+    note: `台灣地區 · 繁體中文 · 1 年以前發佈 · 保留著作權`
+  },
+  {
+    id: `t4`,
+    title: `個人商業攝影：淡水夕陽與古蹟風景照（版權所有）`,
+    source: `私人商業圖庫`,
+    region: `tw`,
+    lang: `zh`,
+    time: `week`,
+    license: `restricted`,
+    type: `圖片素材`,
+    note: `台灣地區 · 過去 1 週 · 未經授權不可直接複製放入報告`
+  },
+  {
+    id: `t5`,
+    title: `Fort San Domingo Heritage Architecture Guide (English)`,
+    source: `International Travel Archive`,
+    region: `global`,
+    lang: `other`,
+    time: `week`,
+    license: `reuse`,
+    type: `外語文章`,
+    note: `國外地區 · 外語 · 過去 1 週 · 允許再利用`
+  },
+  {
+    id: `t6`,
+    title: `【本週限定】淡水歷史街區親子走讀與桌遊體驗場次`,
+    source: `市立圖書館分館公告`,
+    region: `tw`,
+    lang: `zh`,
+    time: `week`,
+    license: `reuse`,
+    type: `活動網頁`,
+    note: `台灣地區 · 繁體中文 · 過去 1 週發佈 · 公共服務資訊`
+  }
+];
+
+const REVERSE_IMAGE_DATA = [
+  {
+    name: `國定古蹟：淡水紅毛城（主堡與領事官邸）`,
+    detail: `透過以圖找圖比對建築紅磚立面、二樓半圓拱圈迴廊與旗桿特徵，成功辨識此建築位於新北市淡水區，建於十七世紀荷蘭與西班牙時期，後由英國領事館增建紅磚官邸。`,
+    nextQuery: `建議延伸多關鍵字：淡水 紅毛城 開放時間`
+  },
+  {
+    name: `台灣常見留鳥：白頭翁（Pycnonotus sinensis）`,
+    detail: `圖像比對後頭部明顯的白色枕斑、黑色頭冠與橄欖黃綠羽翼，即可確認為台灣平地與校園最常見的鳴禽「白頭翁」，而非只靠文字盲目猜測「黑頭小鳥」。`,
+    nextQuery: `建議延伸館藏查詢：圖書館 380 動物學類 台灣鳥類圖鑑`
+  },
+  {
+    name: `傳統建築語彙：閩南式「燕尾脊」屋頂`,
+    detail: `透過建築細節截圖反查，可辨識這種屋脊兩端分叉並向上翹起的造型稱為「燕尾脊」，常見於傳統廟宇或具官階身分的宅第正廳。`,
+    nextQuery: `建議延伸多關鍵字：台灣 傳統建築 燕尾脊 馬背 差異`
+  }
+];
+
+const CLASSIFICATION_DATA = {
+  '000': {
+    title: `000 總類`,
+    rhyme: `口訣：0 呀 0，林林總總是總類`,
+    topics: `百科全書、普通期刊、博物館學、圖書資訊學、檔案學、特藏與叢書。`,
+    media: `數位閱讀區資料庫、普通類書與百科電子資料庫、參考工具書。`,
+    tip: `若要做跨領域報告或不知從哪一科切入，可先從 040 普通百科全書或圖書館電子資料庫總覽開始查起；其中特殊資料複分表代碼 7 即代表「電子資源」。`
+  },
+  '100': {
+    title: `100 哲學類`,
+    rhyme: `口訣：1 呀 1，一思一想是哲學`,
+    topics: `思想、學術史、中國與西洋哲學、邏輯學、心理學（170）、美學與倫理學。`,
+    media: `紙本專書、電子書平台心理成長館藏、有聲書與講座影音。`,
+    tip: `查詢自我探索、情緒管理或邏輯思辨書籍，可在館藏目錄輸入「170」分類號搭配心理學相關主題詞。`
+  },
+  '200': {
+    title: `200 宗教類`,
+    rhyme: `口訣：2 呀 2，神佛信仰是宗教`,
+    topics: `各國宗教總論、佛教、道教、基督教、民間信仰與神話學。`,
+    media: `典籍、文化紀錄片（視聽資料 DVD）、宗教建築海報與靜畫資料。`,
+    tip: `若研究台灣地方廟宇信仰與祭典文化，可搭配「270」民俗宗教或「733」台灣地方史地交叉查詢。`
+  },
+  '300': {
+    title: `300 科學類`,
+    rhyme: `口訣：3 呀 3，數學自然真科學`,
+    topics: `數學、天文學（星座觀察）、物理、化學、生物科學（360）、植物與動物學（380）。`,
+    media: `立體標本模型、AR/VR 自然科普立體互動書、電子自然百科與圖鑑。`,
+    tip: `自然課查詢星座觀測或台灣鳥類圖鑑時，可到 300 類書架或利用圖書館自然科學資料庫，配合圖鑑複分快速找圖。`
+  },
+  '400': {
+    title: `400 應用科學類`,
+    rhyme: `口訣：4 呀 4，發明創造是應用`,
+    topics: `醫學保健（410）、家政飲食、農業園藝（430）、工程技術（440）與工商管理。`,
+    media: `食譜與手作圖書、醫藥保健電子期刊、電腦操作教學影音光碟與工具手冊。`,
+    tip: `要注意區分「純科學原理（300）」與「生活實務應用（400）」，例如動物生理研究在 380，而寵物飼養照護或獸醫常歸入 437 / 410。`
+  },
+  '500': {
+    title: `500 社會科學類`,
+    rhyme: `口訣：5 呀 5，我交朋友是社會`,
+    topics: `統計、教育（520）、禮俗、經濟（550）、交通、政治與法律（580）。`,
+    media: `政府出版品資料庫、統計年鑑、法律法規電子檢索與親子教育桌遊。`,
+    tip: `查詢動物保護法規、交通路線規劃或學校教學資源時，可利用 500 類書目與政府開放資料平台交互查證。`
+  },
+  '600': {
+    title: `600 中國史地類`,
+    rhyme: `口訣：6 呀 6，六朝古都在中國`,
+    topics: `中國通史、斷代史、地方志（670）與文化史地。`,
+    media: `歷史地圖集、古籍數位典藏、歷史紀錄片與立體地圖。`,
+    tip: `台灣圖書館的《中文圖書分類法》將本國與世界史地分列為 600 與 700 兩大號段，方便館藏細分。`
+  },
+  '700': {
+    title: `700 世界史地類（含台灣史地）`,
+    rhyme: `口訣：7 呀 7，七大奇景世界遊`,
+    topics: `世界各國歷史與地理、遊記、傳記（780）、文物考古與台灣地方史地（733）。`,
+    media: `世界地球儀、平面與立體地圖集、地方文化數位資料庫、古蹟導覽 VR。`,
+    tip: `查詢「淡水古蹟」或各縣市鄉鎮走讀史料時，使用分類號 733 搭配「臺灣縣市表」能一次找到整區文獻！`
+  },
+  '800': {
+    title: `800 語言文學類`,
+    rhyme: `口訣：8 呀 8，才高八斗是文學`,
+    topics: `語言學、新聞學（890）、詩詞散文、小說、民間傳說與神話故事。`,
+    media: `紙本小說、電子書平台暢銷文學、外語學習閃示卡與有聲故事 CD。`,
+    tip: `想要分享「趣味故事」或「星座神話」，可於 800 類中查詢民間故事或各國文學選集；部分圖書館亦設獨立繪本與小說專區。`
+  },
+  '900': {
+    title: `900 藝術類`,
+    rhyme: `口訣：9 呀 9，音樂藝術最長久`,
+    topics: `音樂（910）、建築藝術（920）、雕塑、書畫（940）、攝影（950）與工藝設計。`,
+    media: `樂譜、CD 音樂館藏、建築海報掛圖、藝術鑑賞數位畫廊與創作教材。`,
+    tip: `若研究紅毛城或閩南燕尾脊的「建築結構美學」，除了 733 歷史脈絡外，在 920 建築藝術類也能找到豐富的建築測繪圖集。`
+  }
+};
+
+function scheduleSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function() {
+    persistState();
+  }, 250);
+}
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Graceful silent fallback if host rejects transient write
+  }
+}
+
+function loadKeywordPreset(presetKey) {
+  const input = document.getElementById(`sandbox-query`);
+  const data = KEYWORD_SCENARIOS[presetKey];
+  if (!input || !data) return;
+  input.value = data.query;
+  runKeywordAnalysis();
+}
+
+function applySynonym(newQuery) {
+  const input = document.getElementById(`sandbox-query`);
+  if (!input) return;
+  input.value = newQuery;
+  runKeywordAnalysis();
+}
+
+function runKeywordAnalysis() {
+  const input = document.getElementById(`sandbox-query`);
+  if (!input) return;
+  const raw = input.value.trim();
+
+  // Check exact presets first
+  for (const key in KEYWORD_SCENARIOS) {
+    if (KEYWORD_SCENARIOS[key].query === raw) {
+      renderKeywordResult(KEYWORD_SCENARIOS[key]);
+      return;
+    }
+  }
+
+  // Dynamic analysis for user-typed queries
+  const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
+  let result;
+  if (!raw) {
+    result = {
+      diagnosis: `尚未輸入關鍵字`,
+      count: `0 筆`,
+      precision: 0,
+      noise: 0,
+      advice: `請輸入 1 到 3 個核心詞彙（字詞之間請用空白隔開），測試搜尋引擎如何回應。`,
+      adviceOk: false,
+      results: []
+    };
+  } else if (raw.length > 16 && tokens.length <= 1) {
+    result = {
+      diagnosis: `未分詞長句（精準度下降）`,
+      count: `約 850 筆（易漏掉重要頁面）`,
+      precision: 32,
+      noise: 68,
+      advice: `偵測到你輸入了較長的連續句子且未使用空白分隔關鍵詞！建議保留最核心的「名詞」與「問題點」，例如改為 2 至 3 個空格分開的短語。`,
+      adviceOk: false,
+      results: [
+        { domain: `一般討論區`, title: `與整句部分字詞重疊的雜散貼文`, snippet: `建議刪去「請問」、「我想要」、「如何」等虛詞，並使用空白分隔關鍵字，才能命中專業網站。` }
+      ]
+    };
+  } else if (tokens.length === 1) {
+    result = {
+      diagnosis: `單一關鍵字（範圍較廣）`,
+      count: `約 12,400,000 筆`,
+      precision: 38,
+      noise: 62,
+      advice: `目前只有一個詞彙「${tokens[0]}」，結果會相當發散。試著在後面空一格加上第二個限定詞（如地點、用途或類型），精準度會立刻提升。`,
+      adviceOk: false,
+      results: [
+        { domain: `綜合資訊入口`, title: `${tokens[0]} — 基本定義與各領域相關新聞`, snippet: `因僅有單一關鍵字，搜尋結果同時包含不同地點、商業廣告與一般百科介紹。` },
+        { domain: `影音分享平台`, title: `與「${tokens[0]}」相關的熱門影片集錦`, snippet: `若想找特定主題，建議加上第二組限定詞彙。` }
+      ]
+    };
+  } else {
+    result = {
+      diagnosis: `${tokens.length} 組關鍵字精準組合`,
+      count: `約 ${Math.max(12000, Math.round(650000 / tokens.length)).toLocaleString()} 筆`,
+      precision: Math.min(96, 78 + tokens.length * 5),
+      noise: Math.max(8, 30 - tokens.length * 6),
+      advice: `表現優秀！你以空格組合了「${tokens.join(` ＋ `)}」，搜尋引擎能同時交叉鎖定這幾個概念；若結果過少，可試著將其中一個詞換成同義詞。`,
+      adviceOk: true,
+      results: [
+        { domain: `專業主題資料庫`, title: `${tokens.join(`・`)} 完整指南與實務資源整理`, snippet: `此頁面同時包含「${tokens[0]}」與「${tokens[1]}」核心主題，內容聚焦且雜訊少。` },
+        { domain: `公共圖書館與教育入口`, title: `關於「${tokens.join(` `)}」的延伸閱讀與參考來源`, snippet: `提供經過整理的背景知識、圖表與相關分類目錄指引。` }
+      ]
+    };
+  }
+  renderKeywordResult(result);
+}
+
+function renderKeywordResult(res) {
+  const diagEl = document.getElementById(`kw-diagnosis`);
+  const countEl = document.getElementById(`kw-count`);
+  const precEl = document.getElementById(`kw-precision`);
+  const barNoise = document.getElementById(`bar-noise`);
+  const barNoiseVal = document.getElementById(`bar-noise-val`);
+  const barFocus = document.getElementById(`bar-focus`);
+  const barFocusVal = document.getElementById(`bar-focus-val`);
+  const adviceBox = document.getElementById(`kw-advice-box`);
+  const listEl = document.getElementById(`sandbox-serp-list`);
+
+  if (diagEl) diagEl.textContent = res.diagnosis;
+  if (countEl) countEl.textContent = res.count;
+  if (precEl) precEl.textContent = `${res.precision}%`;
+  if (barNoise) barNoise.style.width = `${res.noise}%`;
+  if (barNoiseVal) barNoiseVal.textContent = `${res.noise}%`;
+  if (barFocus) barFocus.style.width = `${res.precision}%`;
+  if (barFocusVal) barFocusVal.textContent = `${res.precision}%`;
+
+  if (adviceBox) {
+    adviceBox.className = res.adviceOk ? `inset inset--positive` : `inset inset--error`;
+    adviceBox.innerHTML = `<strong>檢索分析建議：</strong>${escapeHtml(res.advice)}`;
+  }
+
+  if (listEl) {
+    if (res.results.length === 0) {
+      listEl.innerHTML = `<li class="serp-item"><div class="hint-text">目前沒有可顯示的結果，請輸入測試關鍵字。</div></li>`;
+    } else {
+      listEl.innerHTML = res.results.map(function(item) {
+        return `<li class="serp-item">
+          <div class="serp-domain">${escapeHtml(item.domain)}</div>
+          <div class="serp-title">${escapeHtml(item.title)}</div>
+          <div class="serp-snippet">${escapeHtml(item.snippet)}</div>
+        </li>`;
+      }).join(``);
+    }
+  }
+}
+
+function answerS1(qNum, choice) {
+  if (qNum === 1) appState.s1Quiz.q1 = choice;
+  if (qNum === 2) appState.s1Quiz.q2 = choice;
+  renderS1QuizFeedback();
+  evaluateStageCompletion();
+  persistState();
+}
+
+function renderS1QuizFeedback() {
+  const q1Fb = document.getElementById(`s1q1-feedback`);
+  const q2Fb = document.getElementById(`s1q2-feedback`);
+
+  [`a`, `b`, `c`].forEach(function(opt) {
+    const b1 = document.getElementById(`s1q1-${opt}`);
+    const b2 = document.getElementById(`s1q2-${opt}`);
+    if (b1) b1.className = appState.s1Quiz.q1 === opt ? `button button--active-chip` : `button button--secondary`;
+    if (b2) b2.className = appState.s1Quiz.q2 === opt ? `button button--active-chip` : `button button--secondary`;
+  });
+
+  if (q1Fb && appState.s1Quiz.q1) {
+    if (appState.s1Quiz.q1 === `b`) {
+      q1Fb.innerHTML = `<div class="feedback-line feedback-line--ok">答對了！加上「台北」與「捷運」限定詞並以空格隔開，即可排除其他縣市的公館地名。</div>`;
+    } else if (appState.s1Quiz.q1 === `a`) {
+      q1Fb.innerHTML = `<div class="feedback-line feedback-line--err">再想想：只搜尋「公館」可能跑出苗栗公館鄉的資訊。</div>`;
+    } else {
+      q1Fb.innerHTML = `<div class="feedback-line feedback-line--err">再想想：整段口語問句包含太多虛詞，不利於搜尋引擎精準配對。</div>`;
+    }
+  }
+
+  if (q2Fb && appState.s1Quiz.q2) {
+    if (appState.s1Quiz.q2 === `a`) {
+      q2Fb.innerHTML = `<div class="feedback-line feedback-line--ok">答對了！使用更精確的同義詞「慢跑鞋」，能立即避開一般鞋類雜訊。</div>`;
+    } else {
+      q2Fb.innerHTML = `<div class="feedback-line feedback-line--err">再想想：拉長句子或縮減成單字「鞋」，反而會讓搜尋結果更不精準。</div>`;
+    }
+  }
+}
+
+function applyToolsPreset(preset) {
+  const r = document.getElementById(`filter-region`);
+  const l = document.getElementById(`filter-lang`);
+  const t = document.getElementById(`filter-time`);
+  const lic = document.getElementById(`filter-license`);
+  if (!r || !l || !t || !lic) return;
+
+  if (preset === `latest_event`) {
+    r.value = `tw`;
+    l.value = `zh`;
+    t.value = `week`;
+    lic.value = `all`;
+  } else if (preset === `reuse_img`) {
+    r.value = `tw`;
+    l.value = `zh`;
+    t.value = `all`;
+    lic.value = `reuse`;
+  } else {
+    r.value = `all`;
+    l.value = `all`;
+    t.value = `all`;
+    lic.value = `all`;
+  }
+  applySearchTools();
+}
+
+function applySearchTools() {
+  const r = document.getElementById(`filter-region`);
+  const l = document.getElementById(`filter-lang`);
+  const t = document.getElementById(`filter-time`);
+  const lic = document.getElementById(`filter-license`);
+  if (!r || !l || !t || !lic) return;
+
+  appState.s2Task.region = r.value;
+  appState.s2Task.lang = l.value;
+  appState.s2Task.time = t.value;
+  appState.s2Task.license = lic.value;
+
+  const filtered = TOOLS_DATASET.filter(function(item) {
+    if (r.value !== `all` && item.region !== r.value) return false;
+    if (l.value !== `all` && item.lang !== l.value) return false;
+    if (t.value !== `all` && item.time !== t.value) return false;
+    if (lic.value !== `all` && item.license !== lic.value) return false;
+    return true;
+  });
+
+  const countTag = document.getElementById(`tools-match-count`);
+  if (countTag) {
+    countTag.textContent = `篩選出 ${filtered.length} 筆符合條件結果`;
+  }
+
+  const grid = document.getElementById(`tools-results-grid`);
+  if (grid) {
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="inset">目前條件下找不到相符結果，請試著放寬發佈時間或語言篩選條件。</div>`;
+    } else {
+      grid.innerHTML = filtered.map(function(item) {
+        const cls = item.license === `reuse` ? `asset-card asset-card--allowed` : `asset-card asset-card--restricted`;
+        const badge = item.license === `reuse`
+          ? `<span class="status-tag status-tag--done">允許再利用（須標註來源）</span>`
+          : `<span class="status-tag status-tag--warn">版權保留（未授權勿轉載）</span>`;
+        return `<div class="${cls}">
+          <div>
+            ${badge}
+            <h4 style="margin-top:var(--space-sm);">${escapeHtml(item.title)}</h4>
+            <p class="hint-text" style="margin-top:var(--space-xs);">${escapeHtml(item.source)} · ${escapeHtml(item.type)}</p>
+          </div>
+          <div class="hint-text">${escapeHtml(item.note)}</div>
+        </div>`;
+      }).join(``);
+    }
+  }
+
+  evaluateStageCompletion();
+  scheduleSave();
+}
+
+function runReverseImage(idx) {
+  if (!Array.isArray(appState.s2Task.checkedImages)) {
+    appState.s2Task.checkedImages = [];
+  }
+  if (!appState.s2Task.checkedImages.includes(idx)) {
+    appState.s2Task.checkedImages.push(idx);
+  }
+  renderReverseImageResults();
+  evaluateStageCompletion();
+  persistState();
+}
+
+function renderReverseImageResults() {
+  const checked = appState.s2Task.checkedImages || [];
+  for (let i = 0; i < REVERSE_IMAGE_DATA.length; i++) {
+    const el = document.getElementById(`rev-result-${i}`);
+    if (!el) continue;
+    if (checked.includes(i)) {
+      const info = REVERSE_IMAGE_DATA[i];
+      el.innerHTML = `<div class="feedback-line feedback-line--ok">
+        <div><strong>比對結果：</strong>${escapeHtml(info.name)}</div>
+        <div style="font-weight:400;color:var(--on-surface);margin-top:var(--space-xs);">${escapeHtml(info.detail)}</div>
+        <div style="font-weight:700;color:var(--tertiary);margin-top:var(--space-xs);">${escapeHtml(info.nextQuery)}</div>
+      </div>`;
+    } else {
+      el.innerHTML = ``;
+    }
+  }
+
+  const statusTag = document.getElementById(`reverse-img-status`);
+  if (statusTag) {
+    statusTag.textContent = `已辨識 ${checked.length} / 3 張影像`;
+    statusTag.className = checked.length > 0 ? `status-tag status-tag--done` : `status-tag`;
+  }
+
+  const banner = document.getElementById(`stage2-complete-banner`);
+  if (banner) {
+    const usedTools = appState.s2Task.region !== `all` || appState.s2Task.lang !== `all` || appState.s2Task.time !== `all` || appState.s2Task.license !== `all`;
+    if (usedTools && checked.length >= 1) {
+      banner.innerHTML = `<div class="feedback-line feedback-line--ok">關卡 02 實作完成！你已操作「工具」條件篩選並完成以圖搜尋比對。</div>`;
+    } else {
+      banner.innerHTML = `<div class="hint-text" style="margin-top:var(--space-md);">完成條件：請在上方「工具篩選模擬器」套用任一篩選條件，並點擊至少 1 張「啟動以圖搜尋」圖卡即可過關。</div>`;
+    }
+  }
+}
+
+function selectClass(code) {
+  appState.s3Task.selectedClass = code;
+  renderClassDetail(code);
+  scheduleSave();
+}
+
+function renderClassDetail(code) {
+  const info = CLASSIFICATION_DATA[code] || CLASSIFICATION_DATA[`000`];
+  const tag = document.getElementById(`selected-class-tag`);
+  const panel = document.getElementById(`class-detail-panel`);
+  if (tag) tag.textContent = `目前檢視：${info.title}`;
+
+  const buttons = document.querySelectorAll(`.class-btn`);
+  buttons.forEach(function(btn) {
+    const codeSpan = btn.querySelector(`.class-code`);
+    if (codeSpan && codeSpan.textContent.startsWith(code)) {
+      btn.className = `button button--active-chip class-btn`;
+    } else {
+      btn.className = `button button--secondary class-btn`;
+    }
+  });
+
+  if (panel) {
+    panel.innerHTML = `
+      <h4>${escapeHtml(info.title)}（${escapeHtml(info.rhyme)}）</h4>
+      <p style="margin-top:var(--space-xs);"><strong>涵蓋主題：</strong>${escapeHtml(info.topics)}</p>
+      <p><strong>常見館藏媒體：</strong>${escapeHtml(info.media)}</p>
+      <p><strong>檢索實作密技：</strong>${escapeHtml(info.tip)}</p>
+    `;
+  }
+}
+
+function loadKwhlPreset(key) {
+  const presets = {
+    tamsui: {
+      topic: `家鄉古蹟「淡水紅毛城」的歷史變遷與建築特色`,
+      k: `我知道紅毛城是淡水著名的紅色磚造古蹟，以前課本好像提過和荷蘭人有關。`,
+      w: `1. 紅毛城經歷過哪些國家統治？2. 裡面的「英國領事官邸」建築有什麼特色？3. 最近一週有沒有相關展覽或導覽活動？`,
+      hTools: [`Google 多關鍵字搜尋`, `搜尋工具篩選時間與授權`, `圖書館電子書與數位資料庫`, `依中圖法分類號瀏覽書架與書目`],
+      hNote: `Google 輸入「淡水 紅毛城 歷史」、用工具篩選過去1週活動；到圖書館查 733 台灣史地與 920 建築類電子書。`,
+      l: `查證文化部與淡水古蹟博物館資料後，確認紅毛城先由西班牙建聖多明哥城、荷蘭重建安東尼堡，清末再租給英國設領事館與紅磚拱廊官邸，完整記錄了台灣涉外歷史。`
+    },
+    constellation: {
+      topic: `夏季與冬季夜空的星座故事與科學觀測`,
+      k: `聽過牛郎織女和獵戶座，但不知道這些星座在圖書館要去哪一類找資料。`,
+      w: `1. 獵戶座與天蠍座分別在什麼季節容易觀測？2. 它們在東西方神話中有什麼有趣故事？`,
+      hTools: [`Google 多關鍵字搜尋`, `圖書館電子書與數位資料庫`, `館內地圖、地球儀或AR/VR`, `依中圖法分類號瀏覽書架與書目`],
+      hNote: `搜尋「冬季 星座 獵戶座」；到圖書館 300 科學類借 AR 星空立體讀物，並到 800 文學類找神話故事。`,
+      l: `透過圖書館 320 天文學與 800 神話故事交叉查證，學會區分「天文科學觀測位置」與「文化神話想像」的差異。`
+    },
+    stray: {
+      topic: `路上遇見受傷流浪貓的正確救援與台灣動保政策`,
+      k: `看到小貓受傷會想立刻抱起來，但不確定這樣對不對，也不知該打哪支電話求助。`,
+      w: `1. 第一時間標準應變步驟是什麼？2. 各縣市動物保護通報專線與合法救援資源有哪些？`,
+      hTools: [`Google 多關鍵字搜尋`, `搜尋工具篩選時間與授權`, `圖書館電子書與數位資料庫`],
+      hNote: `把長句濃縮為「流浪貓 受傷 動物協會」與「1959 動保專線」，並以政府官網公告為最終查證依據。`,
+      l: `學會先評估環境與自身安全、撥打 1959 動保專線或聯絡地方動保處，並了解網路轉傳訊息需先向官方求證。`
+    }
+  };
+
+  const p = presets[key];
+  if (!p) return;
+  appState.kwhl = JSON.parse(JSON.stringify(p));
+  syncKwhlInputs();
+  renderKwhlCoach();
+  evaluateStageCompletion();
+  persistState();
+}
+
+function syncKwhlInputs() {
+  const topicEl = document.getElementById(`kwhl-topic`);
+  const kEl = document.getElementById(`kwhl-k`);
+  const wEl = document.getElementById(`kwhl-w`);
+  const noteEl = document.getElementById(`kwhl-h-note`);
+  const lEl = document.getElementById(`kwhl-l`);
+
+  if (topicEl) topicEl.value = appState.kwhl.topic || ``;
+  if (kEl) kEl.value = appState.kwhl.k || ``;
+  if (wEl) wEl.value = appState.kwhl.w || ``;
+  if (noteEl) noteEl.value = appState.kwhl.hNote || ``;
+  if (lEl) lEl.value = appState.kwhl.l || ``;
+
+  const toolIds = [`h-tool-multi`, `h-tool-filter`, `h-tool-img`, `h-tool-ebook`, `h-tool-media`, `h-tool-class`];
+  const tools = appState.kwhl.hTools || [];
+  toolIds.forEach(function(id) {
+    const cb = document.getElementById(id);
+    if (cb) cb.checked = tools.includes(cb.value);
+  });
+}
+
+function updateKwhl() {
+  const topicEl = document.getElementById(`kwhl-topic`);
+  const kEl = document.getElementById(`kwhl-k`);
+  const wEl = document.getElementById(`kwhl-w`);
+  const noteEl = document.getElementById(`kwhl-h-note`);
+  const lEl = document.getElementById(`kwhl-l`);
+
+  appState.kwhl.topic = topicEl ? topicEl.value : ``;
+  appState.kwhl.k = kEl ? kEl.value : ``;
+  appState.kwhl.w = wEl ? wEl.value : ``;
+  appState.kwhl.hNote = noteEl ? noteEl.value : ``;
+  appState.kwhl.l = lEl ? lEl.value : ``;
+
+  const checkedTools = [];
+  const toolIds = [`h-tool-multi`, `h-tool-filter`, `h-tool-img`, `h-tool-ebook`, `h-tool-media`, `h-tool-class`];
+  toolIds.forEach(function(id) {
+    const cb = document.getElementById(id);
+    if (cb && cb.checked) checkedTools.push(cb.value);
+  });
+  appState.kwhl.hTools = checkedTools;
+
+  renderKwhlCoach();
+  evaluateStageCompletion();
+  scheduleSave();
+}
+
+function renderKwhlCoach() {
+  const coach = document.getElementById(`kwhl-coach-output`);
+  const tag = document.getElementById(`kwhl-save-tag`);
+  const topic = (appState.kwhl.topic || ``).trim();
+  const tools = appState.kwhl.hTools || [];
+
+  if (tag) {
+    if (topic) {
+      tag.textContent = `已填寫並儲存`;
+      tag.className = `status-tag status-tag--done`;
+    } else {
+      tag.textContent = `待填寫`;
+      tag.className = `status-tag`;
+    }
+  }
+
+  if (!coach) return;
+  if (!topic) {
+    coach.innerHTML = `<strong>系統檢索指引：</strong>請先填入「探究主題名稱」（或點選上方快速帶入範例），系統將依你的規劃給出具體圖書館資源建議。`;
+    return;
+  }
+
+  let suggestion = `針對主題「${escapeHtml(topic)}」，`;
+  if (tools.length === 0) {
+    suggestion += `建議至少勾選 2 項 H（How）檢索途徑，例如結合「Google 多關鍵字」取得最新概況，再進「圖書館電子資料庫」確認權威文獻。`;
+  } else {
+    suggestion += `你規劃了 ${tools.length} 種檢索方式（${escapeHtml(tools.join(`、`)) }）。實作時請記得：網路查到的資料務必以圖書館電子書、政府公告或主題書目做交叉比對，並記錄出處以完成 L（Learned）整理。`;
+  }
+  coach.innerHTML = `<strong>系統檢索指引：</strong>${suggestion}`;
+}
+
+function answerS3() {
+  const s1 = document.getElementById(`s3q-1`);
+  const s2 = document.getElementById(`s3q-2`);
+  const s3 = document.getElementById(`s3q-3`);
+  appState.s3Task.quizAnswers = [
+    s1 ? s1.value : ``,
+    s2 ? s2.value : ``,
+    s3 ? s3.value : ``
+  ];
+  renderS3Feedback();
+  evaluateStageCompletion();
+  persistState();
+}
+
+function renderS3Feedback() {
+  const fb = document.getElementById(`s3-feedback`);
+  const ans = appState.s3Task.quizAnswers || [``, ``, ``];
+  const s1 = document.getElementById(`s3q-1`);
+  const s2 = document.getElementById(`s3q-2`);
+  const s3 = document.getElementById(`s3q-3`);
+  if (s1 && s1.value !== ans[0]) s1.value = ans[0];
+  if (s2 && s2.value !== ans[1]) s2.value = ans[1];
+  if (s3 && s3.value !== ans[2]) s3.value = ans[2];
+
+  if (!fb) return;
+  if (!ans[0] && !ans[1] && !ans[2]) {
+    fb.innerHTML = ``;
+    return;
+  }
+
+  const okCount = (ans[0] === `b` ? 1 : 0) + (ans[1] === `a` ? 1 : 0) + (ans[2] === `c` ? 1 : 0);
+  if (okCount === 3) {
+    const hasTopic = (appState.kwhl.topic || ``).trim().length > 0;
+    fb.innerHTML = hasTopic
+      ? `<div class="feedback-line feedback-line--ok">三題全對！且你已建立 KWHL 探究主題，關卡 03 完成。</div>`
+      : `<div class="feedback-line feedback-line--ok">三題全對！請再於上方「互動實驗室 3B」填入任一 KWHL 探究主題（或點擊範例按鈕）即可正式完成關卡 03。</div>`;
+  } else {
+    fb.innerHTML = `<div class="feedback-line feedback-line--err">目前答對 ${okCount} / 3 題，請再檢查題目描述與圖書館分類／數位資源配對。</div>`;
+  }
+}
+
+function answerTriage(idx, val) {
+  if (!Array.isArray(appState.s4Task.triage)) appState.s4Task.triage = [``, ``, ``];
+  appState.s4Task.triage[idx] = val;
+  renderTriageFeedback();
+  evaluateStageCompletion();
+  persistState();
+}
+
+function renderTriageFeedback() {
+  const expected = [`verify`, `restricted`, `cite`];
+  const explain = [
+    `正確！缺乏作者、日期與正式來源的聳動貼文極可能是謠言，應至文化主管機關或官方網站交叉查證。`,
+    `正確！明確聲明「禁止轉載改作」的圖片不可擅自使用，應回 Google 圖片搜尋工具篩選「允許再利用」。`,
+    `正確！公信機構出版且具編目與授權標示的資料可放心參考，引用時仍須依規定標註作者、篇名與來源機構。`
+  ];
+  const wrongHint = [
+    `再檢視看看：這則訊息沒有署名與官方來源，直接引用或討論版權都忽略了真實性風險。`,
+    `再檢視看看：該圖片已註明禁止轉載，擅自複製使用會有著作權侵權風險。`,
+    `再檢視看看：公信機構出版品是很好的查證依據，但「整段當成原創」屬於抄襲侵權。`
+  ];
+
+  let correctCount = 0;
+  for (let i = 0; i < 3; i++) {
+    const sel = document.getElementById(`triage-sel-${i}`);
+    const fb = document.getElementById(`triage-fb-${i}`);
+    const val = (appState.s4Task.triage && appState.s4Task.triage[i]) ? appState.s4Task.triage[i] : ``;
+    if (sel && sel.value !== val) sel.value = val;
+
+    if (fb) {
+      if (!val) {
+        fb.innerHTML = ``;
+      } else if (val === expected[i]) {
+        correctCount++;
+        fb.innerHTML = `<div class="feedback-line feedback-line--ok">${escapeHtml(explain[i])}</div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-line feedback-line--err">${escapeHtml(wrongHint[i])}</div>`;
+      }
+    }
+  }
+
+  const tag = document.getElementById(`triage-score-tag`);
+  if (tag) {
+    tag.textContent = `已正確判讀 ${correctCount} / 3 筆`;
+    tag.className = correctCount === 3 ? `status-tag status-tag--done` : `status-tag`;
+  }
+}
+
+function loadCitationPreset(type) {
+  const a = document.getElementById(`cit-author`);
+  const y = document.getElementById(`cit-year`);
+  const t = document.getElementById(`cit-title`);
+  const s = document.getElementById(`cit-site`);
+  if (!a || !y || !t || !s) return;
+
+  if (type === `book`) {
+    a.value = `安琪拉・柏克・康克爾（劉清彥譯）`;
+    y.value = `2025`;
+    t.value = `星期六的圖書館`;
+    s.value = `遠見天下文化出版（國圖 CIP 874.599）`;
+  } else {
+    a.value = `新北市立淡水古蹟博物館`;
+    y.value = `2026`;
+    t.value = `國定古蹟淡水紅毛城歷史與建築導覽`;
+    s.value = `淡水古蹟博物館官方數位資源平台`;
+  }
+  buildCitation();
+}
+
+function buildCitation() {
+  const a = document.getElementById(`cit-author`);
+  const y = document.getElementById(`cit-year`);
+  const t = document.getElementById(`cit-title`);
+  const s = document.getElementById(`cit-site`);
+  const prev = document.getElementById(`citation-preview`);
+
+  const author = a ? a.value.trim() : ``;
+  const year = y ? y.value.trim() : ``;
+  const title = t ? t.value.trim() : ``;
+  const site = s ? s.value.trim() : ``;
+
+  appState.s4Task.citationAuthor = author;
+  appState.s4Task.citationYear = year;
+  appState.s4Task.citationTitle = title;
+  appState.s4Task.citationSite = site;
+
+  if (prev) {
+    if (!author && !title) {
+      prev.textContent = `請輸入作者／機構與作品名稱，即時預覽標準來源標註格式。`;
+    } else {
+      prev.textContent = `參考來源格式：${author || `未具名`}（${year || `無年份`}）。《${title || `未命名作品`}》。檢自：${site || `來源平台`}。`;
+    }
+  }
+  evaluateStageCompletion();
+  scheduleSave();
+}
+
+function evaluateStageCompletion() {
+  const s1Done = appState.s1Quiz.q1 === `b` && appState.s1Quiz.q2 === `a`;
+  const usedTools = appState.s2Task.region !== `all` || appState.s2Task.lang !== `all` || appState.s2Task.time !== `all` || appState.s2Task.license !== `all`;
+  const imgDone = Array.isArray(appState.s2Task.checkedImages) && appState.s2Task.checkedImages.length >= 1;
+  const s2Done = usedTools && imgDone;
+
+  const s3Ans = appState.s3Task.quizAnswers || [``, ``, ``];
+  const s3QuizDone = s3Ans[0] === `b` && s3Ans[1] === `a` && s3Ans[2] === `c`;
+  const kwhlTopicDone = (appState.kwhl.topic || ``).trim().length > 0;
+  const s3Done = s3QuizDone && kwhlTopicDone;
+
+  const s4Tri = appState.s4Task.triage || [``, ``, ``];
+  const s4TriDone = s4Tri[0] === `verify` && s4Tri[1] === `restricted` && s4Tri[2] === `cite`;
+  const s4CitDone = (appState.s4Task.citationAuthor || ``).trim().length > 0 && (appState.s4Task.citationTitle || ``).trim().length > 0;
+  const s4Done = s4TriDone && s4CitDone;
+
+  appState.completedStages = { s1: s1Done, s2: s2Done, s3: s3Done, s4: s4Done };
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const flags = appState.completedStages;
+  const count = (flags.s1 ? 1 : 0) + (flags.s2 ? 1 : 0) + (flags.s3 ? 1 : 0) + (flags.s4 ? 1 : 0);
+
+  const headerTag = document.getElementById(`header-progress-tag`);
+  const scoreNum = document.getElementById(`overall-score-num`);
+  const fill = document.getElementById(`overall-progress-fill`);
+  const desc = document.getElementById(`overall-status-desc`);
+
+  if (headerTag) headerTag.textContent = `學習進度：${count} / 4 關卡完成`;
+  if (scoreNum) scoreNum.textContent = `${count} / 4`;
+  if (fill) fill.style.width = `${count * 25}%`;
+  if (desc) {
+    desc.textContent = count === 4
+      ? `恭喜！你已完成四項資訊檢索與數位資源實作關卡，可點擊下方按鈕匯出完整學習紀錄。`
+      : `已完成 ${count} 個關卡，繼續完成剩餘實作題即可解鎖全部紀錄。`;
+  }
+
+  [`s1`, `s2`, `s3`, `s4`].forEach(function(k) {
+    const done = flags[k];
+    const navB = document.getElementById(`nav-badge-${k}`);
+    const sumB = document.getElementById(`sum-${k}`);
+    if (navB) {
+      navB.textContent = done ? `已完成` : `未完成`;
+      navB.className = done ? `status-tag status-tag--done` : `status-tag`;
+    }
+    if (sumB) {
+      sumB.textContent = done ? `已完成` : `尚未完成`;
+      sumB.className = done ? `status-tag status-tag--done` : `status-tag`;
+    }
+  });
+}
+
+function exportLearningRecord() {
+  const msgEl = document.getElementById(`export-status-msg`);
+  const k = appState.kwhl;
+  const s = appState.completedStages;
+  const citationText = `${appState.s4Task.citationAuthor || `未填寫`}（${appState.s4Task.citationYear || `無年份`}）。《${appState.s4Task.citationTitle || `未填寫`}》。檢自：${appState.s4Task.citationSite || `未填寫`}。`;
+
+  const lines = [
+    `==================================================`,
+    `掌握資訊檢索與數位資源應用技能｜個人實作學習單`,
+    `==================================================`,
+    `關卡進度：`,
+    `[關卡 01] 搜尋引擎與關鍵字精準提煉：${s.s1 ? `已完成` : `未完成`}`,
+    `[關卡 02] 進階工具篩選與以圖找圖：${s.s2 ? `已完成` : `未完成`}`,
+    `[關卡 03] 圖書館電子資源與 KWHL 探究：${s.s3 ? `已完成` : `未完成`}`,
+    `[關卡 04] 資訊真偽判讀與合法引用：${s.s4 ? `已完成` : `未完成`}`,
+    ``,
+    `--------------------------------------------------`,
+    `KWHL 自主探究學習筆記`,
+    `--------------------------------------------------`,
+    `探究主題：${k.topic || `（尚未填寫）`}`,
+    `K（已知知識）：${k.k || `（尚未填寫）`}`,
+    `W（想問問題）：${k.w || `（尚未填寫）`}`,
+    `H（選用檢索工具）：${(k.hTools && k.hTools.length) ? k.hTools.join(`、`) : `（尚未勾選）`}`,
+    `H（關鍵字與行動）：${k.hNote || `（尚未填寫）`}`,
+    `L（查證所得與結論）：${k.l || `（尚未填寫）`}`,
+    ``,
+    `--------------------------------------------------`,
+    `資料來源標註練習`,
+    `--------------------------------------------------`,
+    citationText
+  ].join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: lines,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `info-literacy-kwhl-record.txt`
+    });
+    if (msgEl) msgEl.textContent = `已觸發下載「info-literacy-kwhl-record.txt」。`;
+  } else {
+    const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(`a`);
+    link.href = url;
+    link.download = `info-literacy-kwhl-record.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    if (msgEl) msgEl.textContent = `已匯出學習單文字檔「info-literacy-kwhl-record.txt」。`;
+  }
+}
+
+function handleResetAll(btn) {
+  if (!btn) return;
+  const msgEl = document.getElementById(`export-status-msg`);
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `請再點一次確認重設全部紀錄`;
+    if (msgEl) msgEl.textContent = `注意：再次點擊按鈕將會清空所有練習與 KWHL 填寫內容。`;
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `重設所有練習紀錄`;
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  restoreAllUI();
+  persistState();
+  if (msgEl) msgEl.textContent = `所有練習進度與探究紀錄已重設為初始狀態。`;
+}
+
+function restoreAllUI() {
+  const r = document.getElementById(`filter-region`);
+  const l = document.getElementById(`filter-lang`);
+  const t = document.getElementById(`filter-time`);
+  const lic = document.getElementById(`filter-license`);
+
+  if (r) r.value = appState.s2Task.region || `all`;
+  if (l) l.value = appState.s2Task.lang || `all`;
+  if (t) t.value = appState.s2Task.time || `all`;
+  if (lic) lic.value = appState.s2Task.license || `all`;
+
+  const ca = document.getElementById(`cit-author`);
+  const cy = document.getElementById(`cit-year`);
+  const ct = document.getElementById(`cit-title`);
+  const cs = document.getElementById(`cit-site`);
+  if (ca) ca.value = appState.s4Task.citationAuthor || ``;
+  if (cy) cy.value = appState.s4Task.citationYear || ``;
+  if (ct) ct.value = appState.s4Task.citationTitle || ``;
+  if (cs) cs.value = appState.s4Task.citationSite || ``;
+
+  runKeywordAnalysis();
+  renderS1QuizFeedback();
+  applySearchTools();
+  renderReverseImageResults();
+  renderClassDetail(appState.s3Task.selectedClass || `000`);
+  syncKwhlInputs();
+  renderKwhlCoach();
+  renderS3Feedback();
+  renderTriageFeedback();
+  buildCitation();
+  evaluateStageCompletion();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+      }
+    }
+  } catch (err) {
+    // Fallback cleanly to default state
+  }
+
+  restoreAllUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>
